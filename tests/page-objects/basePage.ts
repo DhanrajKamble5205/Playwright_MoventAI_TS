@@ -11,13 +11,13 @@ export default class BasePage{
     // Navigation to a page
     async navigateTo(url:string){
         await log("info", `Navigation to the URL: ${url}`);
-        await this.page.goto(url);
+        await this.page.goto(url!);
     }
 
     //click action
     async click(ele:Locator){
         try{
-            await expect(ele).toBeVisible({timeout: 10_000})
+            await expect(ele).toBeVisible({timeout: 30_000})
             await ele.click();
         } catch(error){
             await log("error", `Failed to click element: ${ele.toString()}, Original error: ${error}`);

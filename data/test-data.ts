@@ -33,4 +33,29 @@ export default class TestData {
       },
     ];
   }
+
+  static apiUsersCreation() {
+    return [
+      {
+        name: "morpheus",
+        job: "leader",
+      },
+    ];
+  }
+
+  static orderDetails() {
+    return [
+      {
+        address: "Test_Address",
+        username: "TestUser",
+        city: "City",
+        state: "Maha",
+        zipcode: "111100",
+        country: "India",
+        cardNum: "4242 2222 1111 0000",
+        cardExpery: "12/28",
+        carCvv: "123"
+      },
+    ];
+  }
 }

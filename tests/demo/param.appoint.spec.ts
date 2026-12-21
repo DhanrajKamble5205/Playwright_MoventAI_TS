@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 // import TestData from "../../data/test-data";
-import fileHelper from "../helper/csvfile_helper";
+import fileHelper from "../helper/handleFiles_helper";
 import path from "path";
 
 const csvFilePath = path.resolve(`${process.cwd()}/data/makeAppoint.csv`);

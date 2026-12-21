@@ -12,5 +12,5 @@ test("Verify to select multi Dropdwon options", async ({ page }) => {
 
     //Upload File
     await page.getByTestId('input-file-upload').setInputFiles('data/testInput.json');
-    await page.pause();
+  
 });

@@ -14,8 +14,10 @@ export default defineConfig<EnvConfig>({
     ...baseConfig.use, // load existing use object
     envName: "test",
     baseURL: "https://moventai-sdet-practice-app.vercel.app/",
+    appURL: "https://katalon-demo-cura.herokuapp.com/",
+    reqResApiURL: "https://reqres.in/api",
     storageState: "state.json",
-    
+
     dbConfig: {
       server: "",
       dbName: "",

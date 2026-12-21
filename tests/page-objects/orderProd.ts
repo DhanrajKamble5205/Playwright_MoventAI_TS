@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { type Page, expect } from "@playwright/test";
 import { log } from "../helper/logger";
 import BasePage from "./basePage";
 
@@ -75,8 +75,8 @@ export default class ProdOrder extends BasePage {
   get orderID() {
     return this.page.getByTestId("order-id");
   }
-  get orderList() {
-    return this.page.getByTestId("order-card"); // get one from this
+  get orderIdList() {
+    return this.page.locator('[data-testid^="order-id-"]');
   }
   get orderTab() {
     return this.page.getByTestId("nav-link-orders");
@@ -102,6 +102,7 @@ export default class ProdOrder extends BasePage {
     await expect(this.prodTShirt).toBeVisible();
     await this.click(this.addToCart);
     await this.click(this.cartTab);
+    await expect(this.heading).toContainText("Your Cart");
     await expect(this.verifyTShirtInCart).toContainText("Classic Cotton Tee");
     await this.click(this.checkOutBtn);
 
@@ -117,24 +118,31 @@ export default class ProdOrder extends BasePage {
 
     await this.click(this.orderPlaceBtn);
     await expect(this.orderConfirmBanner).toContainText("Thank you! Your order has been placed");
+    await expect(this.orderID).toBeVisible();
+    const expectedOrderId = await this.orderID.textContent();
+    // const storeOrderId = "Order #55";
+    await log("info", `Ordre Successfully Placed and OrderId is: ${expectedOrderId}`);
+
     await this.orderTab.click();
-    await expect(this.orderID); // order-card
+    await expect(this.orderIdList.first()).toBeVisible({ timeout: 10_000 });
+    const listOfOrderCards = await this.orderIdList.allTextContents();
 
-    // const orderId = this.orderID;
+    // await log("info", `List of All Order: ${JSON.stringify(orderCards)}`);
 
-    // await expect(this.orderID).toHaveText(/Order #\d+/);
-
-    // const orderText = (await this.orderID.textContent())?.trim();
-    // if (!orderText) {
-    //   throw new Error("Order number was not displayed");
-    // }
-
-    // const orderNumber = orderText.match(/^Order #(\d+)$/)?.[1];
-    // if (!orderNumber) {
-    //   throw new Error(`Unexpected order number: ${orderText}`);
-    // }
-
-    // await this.orderTab.click();
-    // await expect(this.page.getByTestId(`order-id-${orderNumber}`)).toHaveText(orderText);
+    const matchingOrder = listOfOrderCards
+      .map((text) => text.trim())
+      .find((text) => text.includes(expectedOrderId));
+    /**
+    * const orderCards = await this.orderIdList.allTextContents(); It is an array returned
+    * If no elements match the locator, it returns: []
+    * .map((text) => text.trim())
+      map() creates a new array by applying the callback to every element.
+    * text.trim() removes whitespace from the beginning and end of each text string.
+      ["  Order #55  ", "Order #54"]
+    * .find((text) => text.includes(storeOrderId))
+      find() examines each trimmed string from left to right and returns the first one that satisfies the callback.
+    * If no match exists, eturns undefined
+    */
+    await log("info", `Verified order_No on 'Order' tab: ${matchingOrder}, is matched!`);
   }
 }

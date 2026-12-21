@@ -10,7 +10,10 @@ type AppointmentData = {
 };
 
 export default class BookAppointment extends BasePage {
-  constructor(page: Page, private appdata: AppointmentData) {
+  constructor(
+    page: Page,
+    private appdata: AppointmentData,
+  ) {
     super(page);
   }
 
@@ -46,17 +49,19 @@ export default class BookAppointment extends BasePage {
   }
 
   // Actions
-  async bookAppointment(url: string, username: string, password: string) {
+  async loginToBookappoint(url: string, username: string, password: string) {
     await this.navigateTo(url);
     await expect(this.page).toHaveURL(url);
-    await expect(this.makeAppointLink).toBeVisible()
-    
+    await expect(this.makeAppointLink).toBeVisible();
+
     await this.click(this.makeAppointLink);
     await this.enterUsername.fill(username);
     await this.enterPassword.fill(password);
     await this.click(this.loginBtn);
     await log("info", "Login successful");
-
+  }
+  
+  async bookAppointment() {
     await this.selectFacility.selectOption(this.appdata.facility);
     await this.click(this.radioBtn);
     await this.visitDate.fill(this.appdata.visitDate);

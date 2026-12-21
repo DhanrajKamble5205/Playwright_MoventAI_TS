@@ -1,16 +1,18 @@
-import { test as base } from '@playwright/test';
+import { test as base } from "@playwright/test";
 
 export type EnvConfig = {
-    envName: string,
-    appURL: string,
-    dbConfig: {}
+  envName: string;
+  appURL: string;
+  reqResApiURL: string;
+  dbConfig: {};
 };
 
 export const test = base.extend<EnvConfig>({
-    // Define an option and provide a default value.
-    // We can later override it in the config.
+  // Define an option and provide a default value.
+  // We can later override it in the config.
 
-    envName: ["test", {option:true}],
-    appURL: ["<provideURL>", {option:true}],
-    dbConfig: [{}, {option:true}]
+  envName: ["test", { option: true }],
+  appURL: ["<provideURL>", { option: true }],
+  reqResApiURL: ["<provideURL>", { option: true }],
+  dbConfig: [{}, { option: true }],
 });

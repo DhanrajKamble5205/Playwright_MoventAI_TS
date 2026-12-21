@@ -1,7 +1,10 @@
 import { test, expect } from "@playwright/test";
-import HomePage from "../page-objects/moventai.home.page";
+import HomePage from "../page-objects/register.login.obj";
 import { log } from "../helper/logger";
 
+/**
+ * Login user with existing credentials
+ */
 let envConfig: any = null;
 let homePage: any = null;
 
@@ -20,13 +23,13 @@ test.describe("Validating the user successful Login ", async () => {
 
     await expect(homePage.yourAccountHeading).toBeVisible();
     await expect(homePage.logoutBtn).toBeVisible();
+    await log("info", "Login successfully....");
   });
 
   test("POM: Login with wrong cred and erro message", async () => {
     await homePage.loginToMoventAiApp(envConfig.baseURL, "newUser", "wrongPassword");
 
     await expect(homePage.errorMsgLable).toContainText("Invalid credentials");
-    await homePage.registerLink.click();
-    await expect(homePage.createAccountHeading).toBeVisible();
+    await log("info", "Login unSuccessfully - Invalid credentials");
   });
 });

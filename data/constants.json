@@ -1,0 +1,18 @@
+{
+  "STATUSCODES": {
+    "success": 200,
+    "created": 201
+  },
+
+  "REQ_REQ_API_ENDPOINT": {
+    "api_Post": "/users",
+    "api_get": "/users"
+  },
+
+  "USER_DETAILS":{
+    "userName": "TestUser",
+    "emailID" : "demo1214@gmail.com",
+    "password": "demo@123",
+    "message" : "This is test message"
+  }
+}

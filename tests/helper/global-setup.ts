@@ -1,7 +1,7 @@
 import { chromium, expect, type FullConfig } from "@playwright/test";
 import path from "path";
 import fs from "fs";
-import HomePage from "../page-objects/moventai.home.page";
+import HomePage from "../page-objects/register.login.obj";
 
 export default async function globalSetup(testInfo: any) {
   /**   const browser = await chromium.launch({ headless: false });
