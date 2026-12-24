@@ -1,6 +1,7 @@
 import { type Page, expect } from "@playwright/test";
 import { log } from "../helper/logger";
 import BasePage from "./basePage";
+import { takeFullPageScreenshot } from "../helper/pw-helper";
 
 export default class ProdOrder extends BasePage {
   constructor(page: Page) {
@@ -143,6 +144,8 @@ export default class ProdOrder extends BasePage {
       find() examines each trimmed string from left to right and returns the first one that satisfies the callback.
     * If no match exists, eturns undefined
     */
+
+    await takeFullPageScreenshot(this.page, "Order Placed");
     await log("info", `Verified order_No on 'Order' tab: ${matchingOrder}, is matched!`);
   }
 }

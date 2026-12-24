@@ -37,8 +37,17 @@ export default class TestData {
   static apiUsersCreation() {
     return [
       {
-        name: "morpheus",
-        job: "leader",
+        name: "TestUser",
+        email: `abc${Date.now()}@abc.com`,
+        password: "abc@123",
+      },
+    ];
+  }
+  static loginUserApi() {
+    return [
+      {
+        email: "",
+        password: "Test@123",
       },
     ];
   }
@@ -54,7 +63,7 @@ export default class TestData {
         country: "India",
         cardNum: "4242 2222 1111 0000",
         cardExpery: "12/28",
-        carCvv: "123"
+        carCvv: "123",
       },
     ];
   }

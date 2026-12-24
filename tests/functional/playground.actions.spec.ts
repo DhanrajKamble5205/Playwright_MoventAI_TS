@@ -1,6 +1,5 @@
 import { test } from "@playwright/test";
 import PlaygroundOpps from "../page-objects/playgroundOps";
-import { log } from "../helper/logger";
 import constants from "../../data/constants.json";
 
 test.describe("Playground actions", () => {
@@ -15,6 +14,7 @@ test.describe("Playground actions", () => {
       constants.USER_DETAILS.message,
     );
      
-    await playActions.openNewWindow(page);
+    // Open new Tab
+    await playActions.openNewWindow(page, envConfig.baseURL);
   });
 });

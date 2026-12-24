@@ -3,7 +3,7 @@ import HomePage_RegLogin from "../page-objects/register.login.obj";
 import { log } from "../helper/logger";
 import ProdOrder from "../page-objects/orderProd";
 import TestData from "../../data/test-data";
-import { takeFullPageScreenshot } from "../helper/pw-helper";
+import { generateAllureReport } from "../helper/global-teardown";
 
 /**
  * Place order functionality
@@ -43,6 +43,7 @@ test.describe("Validating the user successful Login ", async () => {
       data.carCvv,
     );
 
-    await takeFullPageScreenshot(page, "Product sccessfully placed");
+    // Generate Allure report
+    await generateAllureReport();
   });
 });

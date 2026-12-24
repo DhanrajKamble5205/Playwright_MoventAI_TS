@@ -4,9 +4,14 @@
     "created": 201
   },
 
-  "REQ_REQ_API_ENDPOINT": {
+  "REQ_RES_API_ENDPOINT": {
     "api_Post": "/users",
-    "api_get": "/users"
+    "api_get": "/users"    
+  },
+
+  "MOVENT_API_ENDPOINT":{
+    "login_Post_api" :"api/auth/login",
+    "register_User_Post_api": "api/auth/register"
   },
 
   "USER_DETAILS":{

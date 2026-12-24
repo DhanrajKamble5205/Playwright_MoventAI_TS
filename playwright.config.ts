@@ -23,7 +23,7 @@ export const baseConfig = defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   globalSetup: require.resolve("./tests/helper/global-setup"),
-  globalTeardown: require.resolve("./tests/helper/global-teardown"),
+  //globalTeardown: require.resolve("./tests/helper/global-teardown"),
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [

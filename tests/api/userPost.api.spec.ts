@@ -8,13 +8,10 @@ test.describe("Post api request", () => {
   test("User Post data request", async ({ request }, testInfo) => {
     // will go to test.config
     const envConfig = testInfo.project.use as any;
-
-    // payload will goes to testdata
     const payload = TestData.apiUsersCreation()[0];
 
-    // api endpoint goes to constants.json
     const response = await request.post(
-      `${envConfig.reqResApiURL}${constants.REQ_REQ_API_ENDPOINT.api_Post!}`,
+      `${envConfig.reqResApiURL}${constants.REQ_RES_API_ENDPOINT.api_Post!}`,
       {
         headers: {
           // .env

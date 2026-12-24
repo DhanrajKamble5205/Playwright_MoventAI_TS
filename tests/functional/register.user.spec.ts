@@ -9,9 +9,7 @@ test.describe("User Register", () => {
   test("Verify new user register with valid credentials", async ({ page }, testInfo) => {
     const registerUser = new HomePage_RegLogin(page);
     const envConfig = testInfo.project.use as any;
-    const suffix = Math.floor(100 + Math.random() * 9900);
-    const email = `${constants.USER_DETAILS.userName}${suffix}@gmail.com`;
-    
+       
     registerUser.registerNewUser(
       envConfig.baseURL,
       constants.USER_DETAILS.userName,
