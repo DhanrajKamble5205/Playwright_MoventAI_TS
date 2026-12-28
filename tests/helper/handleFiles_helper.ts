@@ -1,6 +1,5 @@
 import fs, { existsSync, mkdirSync, writeFileSync } from "fs";
 import { parse } from "csv-parse/sync";
-import path from "path";
 import { log } from "./logger";
 
 /**

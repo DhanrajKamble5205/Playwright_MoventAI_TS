@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
 import BookAppointment from "../page-objects/bookAppoint";
-import fileHelper from "../helper/handleFiles_helper";
+import { readCSV } from "../helper/handleFiles_helper";
 import path from "path";
 
 const csvFilePath = path.resolve(process.cwd(), "data/makeAppoint.csv");
-const makeAppTestdata = fileHelper(csvFilePath);
+const makeAppTestdata = readCSV(csvFilePath);
 
 for (const appdata of makeAppTestdata) {
   test(`${appdata.testID} Verify user can book appointment`, async ({ page },testInfo) => {

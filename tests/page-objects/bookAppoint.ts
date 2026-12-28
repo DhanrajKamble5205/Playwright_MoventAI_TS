@@ -2,8 +2,8 @@ import { expect, type Page } from "@playwright/test";
 import { log } from "../helper/logger";
 import BasePage from "./basePage";
 
-type AppointmentData = {
-  testID: string;
+type AppointmentData = { //defines the structure of appointment data as per TypeScript type.
+  testID: string; //It means an object of this type must contain.
   facility: string;
   hcp: string;
   visitDate: string;
@@ -14,7 +14,7 @@ export default class BookAppointment extends BasePage {
     page: Page,
     private appdata: AppointmentData,
   ) {
-    super(page);
+    super(page);  // 
   }
 
   // using getter setter
