@@ -33,4 +33,38 @@ export default class TestData {
       },
     ];
   }
+
+  static apiUsersCreation() {
+    return [
+      {
+        name: "TestUser",
+        email: `abc${Date.now()}@abc.com`,
+        password: "abc@123",
+      },
+    ];
+  }
+  static loginUserApi() {
+    return [
+      {
+        email: "",
+        password: "Test@123",
+      },
+    ];
+  }
+
+  static orderDetails() {
+    return [
+      {
+        address: "Test_Address",
+        username: "TestUser",
+        city: "City",
+        state: "Maha",
+        zipcode: "111100",
+        country: "India",
+        cardNum: "4242 2222 1111 0000",
+        cardExpery: "12/28",
+        carCvv: "123",
+      },
+    ];
+  }
 }

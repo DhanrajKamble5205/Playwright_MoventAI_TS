@@ -1,17 +1,27 @@
-import { expect, chromium, type FullConfig } from "@playwright/test";
-import { exec } from "node:child_process";
-import { error } from "node:console";
-import { stderr, stdout } from "node:process";
+import { type FullConfig } from "@playwright/test";
+import { exec } from "child_process";
+import { log } from "../helper/logger";
 
 export default async function globalTeardown(config: FullConfig) {
-  // Delete allure result
-  console.log("[INFO]: Starting the global-teardown...");
+  // After execute the test open - Allure Report
+  console.log("[INFO]: teardown - Allure Report opened...");
   if (process.env.RUNNER?.toUpperCase() === "LOCAL") {
     exec("allure serve", (error, stdout, stderr) => {
       if (error) {
-        console.log(`ERROR: starting allure server: ${error.message}`);
+        log('error',`Starting allure server: ${error.message}`);
       }
     });
   }
-  console.log("[INFO]: Completed global teardown...");
+}
+
+export async function generateAllureReport() {
+  // After execute the test open - Allure Report
+  console.log("[INFO]: teardown - Allure Report opened...");
+  if (process.env.RUNNER?.toUpperCase() === "LOCAL") {
+    exec("allure serve", (error, stdout, stderr) => {
+      if (error) {
+        log('error',`Starting allure server: ${error.message}`);
+      }
+    });
+  }
 }

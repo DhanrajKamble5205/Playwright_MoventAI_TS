@@ -1,0 +1,60 @@
+TC Scenario	TestScenario	TestCaseID	TestCaseTitle	Preconditions	TestSteps	ExpectedResult
+TS_01	Registration for new user	TS-01_TC-01	verify user is able to register by click on 'Get Start' button	url 'https://moventai-sdet-practice-app.vercel.app/'	open url on browser	navigated to 'moventAi' web brower successfully
+					click on 'Get Start' button	Create your account' page open successfullly
+				"Full name, email and password"	"enter fullname, email, and password and click on 'Create Account' button"	User sccessfully register and 'Your account' page opened with provided information.
+					click on 'Log out' button	Log out sccessfully and 'Welcome back' page opened succfully.
+		TS-01_TC-02	verify user is able to register by click on 'Register' tab	url 'https://moventai-sdet-practice-app.vercel.app/'	open url on browser	navigated to 'moventAi' web brower successfully
+					click on 'Get Start' button	Create your account' page open successfullly
+				"Full name, email and password"	"enter fullname, email, and password and click on 'Create Account' button"	User sccessfully register and 'Your account' page opened with provided information.
+					click on 'Log out' button	Log out sccessfully and 'Welcome back' page opened succfully.
+TS_02	Login user	TS-02_TC-01	verify user is able to login with valid credential by click on 'Log in' tab		click on 'Log in' tab	Log in sccessfully and 'Welcome back' page opened succfully.
+				valid email and password	enter email and password and click on 'Log in' button	User sccessfully login and 'Your account' page opened with provided information.
+					click on 'Log out' button	Log out sccessfully and 'Welcome back' page opened succfully.
+		TS-02_TC-02	verify user is able to login with invalid credential by click on 'Log in' tab		click on 'Log in' tab	Log in sccessfully and 'Welcome back' page opened succfully.
+				Invalid email and password	"enter invalid email and password , click on 'Log in' button"	User on same page with message 'Invalid credentials'
+TS_03	Buy product by click on 'Shop' tab	TS-03_TC-01	verify user is able to buy 'Classic Cotton Tee' product using 'Shop' tab'		click on 'Shop' tab	Shop' tab opened with list of the product
+					click on 'Classic Cotton Tee' product 'Add to cart'	product added successfully
+					click on 'Cart' tab	Your Cart' page opented with selected product
+					verify the corrected product  and click on 'Process to Checkout' button	Checkout' page openced 
+					"enter fullName, address, city, state, Zipcode, country, card number, card expiry, card cvv and click on 'Place Order' button"	"Navigate to 'Thank you! Your order has been placed.' with Order number, and added product displayed sccessfully"
+					click on 'Order' tab	Order History' page opened
+					veify received order number same as 'Order History' page and click on that order	Order details opned  with product details and status is 'Confirmed'
+		TS-03_TC-02	Verify user able to cancel order	user should logged in with valid credentials	click on 'Order' tab	Order History' page opened
+				valid order number exists	click on order number	Order details opned  with product details.
+					click on 'Cancel' button	page refreshed with status of order cancelled
+					"verify order status as changed, click on 'Order' tab"	Order History' page opened
+					veify order number with product status is cancelled	Order status displayed as cancelled.
+TS_04	Operations of 'Playgound'	TS-04_TC-01	Verify radio button able to clickable or not	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'Radio' button section	user successfully navigated to  'Radio' button section
+					clikc on 'Playwright' radio button	 'Playwright' radio button selected message displayed
+		TS-04_TC-02	Verify checkbox able to checked or not	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'checkbox' section	user successfully navigated to  'checkbox' section
+					clikc on 'Chromium' checkbox	 'Chromium' checkbox selected message displayed 'Selected: Chromium'
+		TS-04_TC-03	verify user able to select 'Multi-Select Dropdown'	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to ''Multi-Select Dropdown'' section	user successfully navigated to  ''Multi-Select Dropdown'' section
+					"press and hold 'CTRL' button and click on test type 'unit, Integration, visual'"	"selected multiple test type successfully and message 'Selected: Unit, Integration, E2E, Visual' displayed"
+		TS-04_TC-04	verify user select 'Autosuggest / Typeahead' options	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'Autosuggest / Typeahead' section	user successfully navigated to  'Autosuggest / Typeahead' section
+					type 'test' in QA glossary search text box and select 'test runner'	user successfully selected 'test runner' option from 'Autosuggest'
+		TS-04_TC-05	verfiy user able to handle 'Alert & Confirm Dialogs' box	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'Alert & Confirm Dialogs' section	user successfully navigated to  'Alert & Confirm Dialogs' section
+					click on 'Trigger Alert' button	This is a native browser alert.' alert message displayed
+					click on 'ok'	Alert was dismissed successfully
+					click on 'Trigger Confirm' button	Do you want to proceed?' alert message displayed
+					click on 'ok'	Alert was dismissed with message 'You clicked OK.' successfully
+		TS-04_TC-06	verfiy user able to handle 'Iframe Embedded Form'	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'Iframe Embedded Form' section	user successfully navigated to  'Iframe Embedded Form' section
+					Enter 'Name and Message' and click on 'Submit' button	Submitted!' message displayed
+		TS-04_TC-07	verfiy user able to handle 'Open in New Tab'	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'Open in New Tab' section	user successfully navigated to  'Open in New Tab' section
+					click on 'Open Home page in a new tab' hyper link	Welcome to the moventAI Practice App' page opened successfully
+		TS-04_TC-08	verfiy user able to handle 'Shadow DOM Rating Widget' 	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to Shadow DOM Rating Widget' section	user successfully navigated to  'Shadow DOM Rating Widget' section
+					click on '4 star'	Current rating: 4' message displayed
+		TS-04_TC-09	verfiy user able to handle 'Drag & Drop Reorderable List' 	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'Drag & Drop Reorderable List' section	user successfully navigated to  'Drag & Drop Reorderable List' section
+					click and hold mouse right button and drag 'Navigate to page' at first	user succesfully draged 'Navigate to page' at first and displayed message 'Current order: Navigate to page ? Click submit ? Assert result ? Fill form ? Take screenshot
+					click and hold mouse right button and drag 'Fill form' at second	user succesfully draged 'Fill form' at second and displayed message: Current order: Navigate to page ? Fill form ? Click submit ? Assert result ? Take screenshot
+		TS-04_TC-10	verfiy user able to 'upload file'	user should logged in with valid credentials	click on 'Playground' tab	Component Playground' displayed
+					Navigate to 'File Upload' section	user successfully navigated to  'File Upload' section
+					click on 'Choose File' option	uploaded file successfully
