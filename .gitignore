@@ -9,6 +9,12 @@ node_modules/
 .env
 /debug
 logs/
+<<<<<<< HEAD
 allure-results
 example.*
 *.log
+=======
+allure-results/
+example.*
+*.log
+>>>>>>> ab5f979cb2de320a8dadb907e8d3ee3e41a48c41

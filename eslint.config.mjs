@@ -9,4 +9,8 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": "warn",
     },
   }
+<<<<<<< HEAD
 );
+=======
+);
+>>>>>>> ab5f979cb2de320a8dadb907e8d3ee3e41a48c41
