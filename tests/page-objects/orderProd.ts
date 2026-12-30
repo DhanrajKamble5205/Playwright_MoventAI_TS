@@ -34,7 +34,7 @@ export default class ProdOrder extends BasePage {
     return this.page.getByTestId("shop-add-to-cart-26");
   }
   get isTShirtInCart() {
-    return this.page.getByTestId((/^cart-item-name-\d+$/));
+    return this.page.getByTestId(/^cart-item-name-\d+$/);
   }
 
   get checkOutBtn() {
@@ -95,7 +95,7 @@ export default class ProdOrder extends BasePage {
     cardcvv: string,
   ) {
     await this.click(this.cartTab);
-   
+
     if (await this.isCartEmpty.isVisible()) {
       await this.click(this.removeBtn);
     }
@@ -104,7 +104,7 @@ export default class ProdOrder extends BasePage {
     await this.click(this.addToCart);
     await this.click(this.cartTab);
     await expect(this.heading).toContainText("Your Cart");
-    // await this.verifyTShirtInCart.isVisible();
+    await this.isTShirtInCart.isVisible();
     await expect(this.isTShirtInCart).toContainText("Classic Cotton Tee");
     await this.click(this.checkOutBtn);
 
