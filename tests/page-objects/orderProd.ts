@@ -34,7 +34,7 @@ export default class ProdOrder extends BasePage {
     return this.page.getByTestId("shop-add-to-cart-26");
   }
   get verifyTShirtInCart() {
-    return this.page.getByText("Classic Cotton Tee").first();
+    return this.page.getByTestId("product-name");
   }
 
   get checkOutBtn() {
