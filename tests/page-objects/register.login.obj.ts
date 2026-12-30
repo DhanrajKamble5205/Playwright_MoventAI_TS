@@ -57,13 +57,14 @@ export default class HomePage_RegLogin extends BasePage {
     await expect(this.page).toHaveURL(url!);
 
     await this.click(this.registerLink);
-    expect(this.createAccountHeading).toBeVisible();
-    expect(this.createAccountBtn).toBeVisible();
+    await expect(this.createAccountHeading).toBeVisible();
+    await expect(this.createAccountBtn).toBeVisible();
     await this.typeinto(this.inputName, username);
     await this.typeinto(this.emailInputBox, email);
     await this.typeinto(this.passwordInputBox, password);
     await this.click(this.createAccountBtn);
 
+    await expect(this.isAccountEmail).toBeVisible();
     const receivedEmail = await this.isAccountEmail.textContent();
     await log("info", `Received Email ID: ${JSON.stringify(receivedEmail)}`);
 

@@ -4,7 +4,7 @@ import chalk from "chalk";
 type Level = "log" | "info" | "warn" | "error";
 
 export async function log(level: Level, message: string) {
-    const plainLine = `[${level.toUpperCase()}]: ${message}`; // For Allure
+    const plainLine = `[${level.toUpperCase()}]: ${message}`; // in place of console.log
     let coloredLine = plainLine;
 
     // Pick color based on log level

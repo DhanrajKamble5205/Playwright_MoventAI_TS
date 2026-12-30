@@ -10,7 +10,7 @@ test.describe("User Register", () => {
     const registerUser = new HomePage_RegLogin(page);
     const envConfig = testInfo.project.use as any;
        
-    registerUser.registerNewUser(
+    await registerUser.registerNewUser(
       envConfig.baseURL,
       constants.USER_DETAILS.userName,
       await ramdomEmail(constants.USER_DETAILS.userName),
