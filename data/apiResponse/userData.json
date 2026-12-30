@@ -48,8 +48,8 @@
     }
   ],
   "support": {
-    "url": "https://reqres.in/go/playbook",
-    "text": "Become a better CTO. A playbook of painful stories and practical advice from a two-time startup CTO."
+    "url": "https://reqres.in/go/mcp",
+    "text": "Give your AI agent a real backend with no signup: persistent data and API keys in one call. Add the ReqRes MCP server."
   },
   "_meta": {
     "powered_by": "ReqRes",

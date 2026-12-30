@@ -11,7 +11,7 @@ test.describe("Create user", async () => {
   let envConfig: any;
   let data = TestData.orderDetails()[0];
 
-  test("Create user using post api request", async ({ request }, testInfo) => {
+  test.beforeEach("Create user using post api request", async ({ request }, testInfo) => {
     envConfig = testInfo.project.use as any;
 
     const payload = TestData.apiUsersCreation()[0];
@@ -28,7 +28,7 @@ test.describe("Create user", async () => {
     expect(res.status()).toBe(201);
     const resJson = await res.json();
     genEmailID = resJson.email;
-    await log("info", `${genEmailID}`);
+    await log("info", `Generated Email: ${genEmailID}`);
   });
 
   test("Login user with created credential and place order", async ({ page }) => {

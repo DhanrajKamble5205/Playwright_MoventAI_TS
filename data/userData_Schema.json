@@ -59,8 +59,7 @@
       },
       "required": [
         "url",
-        "text",
-        "sponsored_by"       
+        "text"
       ]
     },
     "_meta": {
